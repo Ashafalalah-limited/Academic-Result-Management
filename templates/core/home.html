@@ -1,0 +1,142 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Academic Result Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid hero" style="padding-top: 60px; padding-bottom: 60px;">
+    <div class="row justify-content-center align-items-start">
+        <!-- Main Content -->
+        <div class="col-lg-8 mb-4">
+            <div class="soft-card p-5 text-center animate__animated animate__fadeInDown">
+                <img src="{% static 'core/assets/img/logo.png' %}" alt="Logo" class="logo animate__animated animate__pulse animate__infinite">
+                <h1 class="display-4 fw-bold mb-3" style="color:#6366f1;">Welcome to <span style="color:#2563eb;">Academic Result Management System</span></h1>
+                <p class="lead mb-4" style="color:#374151;">
+                    Empowering students with knowledge, skills, and values for a brighter tomorrow.<br>
+                    Secure, fast, and beautifully designed for students, parents, and staff.
+                </p>
+                <a href="{% url 'login' %}" class="btn btn-soft btn-lg animate__animated animate__bounceIn">
+                    <i class="bi bi-box-arrow-in-right"></i> Student Login
+                </a>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-12 text-center animate__animated animate__fadeInUp animate__delay-1s">
+                    <h3 class="fw-semibold mb-3" style="color:#2563eb;">Why Choose Us?</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="feature-card p-3 h-100">
+                                <i class="bi bi-lightning-charge-fill text-warning" style="font-size:2rem;"></i>
+                                <h5 class="mt-2">Instant Results</h5>
+                                <p class="small">Access your academic results instantly, anytime, anywhere.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="feature-card p-3 h-100">
+                                <i class="bi bi-shield-lock-fill text-success" style="font-size:2rem;"></i>
+                                <h5 class="mt-2">Secure Profiles</h5>
+                                <p class="small">Your data is protected with advanced security measures.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="feature-card p-3 h-100">
+                                <i class="bi bi-phone-fill text-primary" style="font-size:2rem;"></i>
+                                <h5 class="mt-2">Mobile Friendly</h5>
+                                <p class="small">Enjoy a seamless experience on any device.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="feature-card p-3 h-100">
+                                <i class="bi bi-person-lines-fill text-info" style="font-size:2rem;"></i>
+                                <h5 class="mt-2">Easy Management</h5>
+                                <p class="small">Effortlessly manage your profile and academic records.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Move Our Address here -->
+            <!-- <div class="school-info-card p-4 mt-4 animate__animated animate__fadeInRight animate__delay-1s text-center">
+                <h5 class="mb-2" style="color:#2563eb;"><i class="bi bi-geo-alt-fill"></i> Our Address</h5>
+                <p class="mb-1">123 Academic Avenue, Knowledge City</p>
+                <p class="mb-1"><i class="bi bi-telephone-fill"></i> +234 8101694881</p>
+                <p class="mb-1"><i class="bi bi-envelope-fill"></i> support@academicsystem.com</p>
+            </div> -->
+        </div>
+        <!-- Sidebar: Announcements -->
+        <div class="col-lg-4">
+            <div class="announcement-card p-4 mb-4 animate__animated animate__fadeInRight">
+                <h4 class="mb-3" style="color:#6366f1;">
+                    <i class="bi bi-megaphone-fill"></i> Announcements
+                </h4>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <span class="badge bg-warning text-dark">New</span>
+                        <strong>2025/2026 Academic Session Begins Sept 10</strong>
+                        <br><small class="text-muted">Posted: Aug 10, 2025</small>
+                    </li>
+                    <li class="mb-3">
+                        <span class="badge bg-success">Update</span>
+                        <strong>Online Result Checking Now Available</strong>
+                        <br><small class="text-muted">Posted: Aug 1, 2025</small>
+                    </li>
+                    <li class="mb-3">
+                        <span class="badge bg-info text-dark">Info</span>
+                        <strong>Exam Timetable Released</strong>
+                        <br><small class="text-muted">Posted: July 28, 2025</small>
+                    </li>
+                </ul>
+                <hr>
+                <div class="text-center mb-3">
+                    <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-envelope"></i> Contact School
+                    </a>
+                </div>
+            </div>
+            <!-- School Management Related Image Card -->
+            <div class="school-image-card p-4 mb-4 animate__animated animate__fadeInRight text-center">
+                <img src="{% static 'core/assets/img/logo.png' %}" alt="School Management" class="img-fluid rounded shadow-sm" style="max-width: 350px;">
+            </div>
+        </div>
+    </div>
+    <div class="school-info-card p-4 mt-4 animate__animated animate__fadeInRight animate__delay-1s text-center">
+                <h5 class="mb-2" style="color:#2563eb;"><i class="bi bi-geo-alt-fill"></i> Our Address</h5>
+                <p class="mb-1">123 Academic Avenue, Knowledge City</p>
+                <p class="mb-1"><i class="bi bi-telephone-fill"></i> +234 8101694881</p>
+                <p class="mb-1"><i class="bi bi-envelope-fill"></i> support@academicsystem.com</p>
+            </div>
+</div>
+<style>
+    .feature-card {
+        background: #f8fafc;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(99,102,241,0.07);
+        transition: box-shadow 0.2s;
+    }
+    .feature-card:hover {
+        box-shadow: 0 4px 16px rgba(99,102,241,0.15);
+    }
+    .announcement-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 4px 24px rgba(99,102,241,0.10);
+        margin-bottom: 24px;
+    }
+    .school-info-card {
+        background: #f1f5f9;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(99,102,241,0.07);
+    }
+    .logo {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        margin-bottom: 18px;
+    }
+    .school-image-card {
+        background: #f8fafc;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(99,102,241,0.07);
+    }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}

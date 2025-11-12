@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Academic System{% endblock %}</title>
+    <!-- Bootstrap CSS & Animate.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{% static 'core/assets/css/nucleo-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'core/assets/css/nucleo-svg.css' %}">
+    <link rel="stylesheet" href="{% static 'core/assets/css/soft-design-system.css' %}">
+    <link rel="stylesheet" href="{% static 'core/assets/css/soft-design-system.min.css' %}">
+    {% block extra_css %}{% endblock %}
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .dashboard-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            padding: 2rem;
+        }
+        @media (max-width: 576px) {
+            .dashboard-card {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+        }
+        .btn-soft {
+            background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.15);
+            transition: transform 0.2s;
+        }
+        .btn-soft:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, #60a5fa 0%, #6366f1 100%);
+        }
+        .navbar-custom {
+            background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+            padding: 10px;
+        }
+        .navbar-custom a {
+            color: #fff !important;
+            margin-right: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .navbar-custom a:hover {
+            color: #e0e7ff !important;
+        }
+        .footer-custom {
+            background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+            padding: 10px;
+            color: #fff;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar (always visible) -->
+<nav class="navbar-custom mb-4 animate__animated animate__fadeInDown d-flex align-items-center justify-content-between">
+    <div>
+        {% if user.is_authenticated %}
+            {% if request.resolver_match.url_name == 'home' %}
+                <span style="color:#fff; font-weight:700; font-size:1.2rem;">Academic Result System</span>
+            {% else %}
+                <span style="color:#fff; font-weight:700; font-size:1.2rem;">Welcome {{ user.get_username }}</span>
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="d-flex align-items-center ms-auto">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <!-- <a href="{% url 'edit_profile' %}">Edit Profile</a>
+            <a href="{% url 'change_password' %}">Change Password</a> -->
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- Main Page Content -->
+<div style="padding: 20px;">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Footer (always visible) -->
+<footer class="footer-custom animate__animated animate__fadeInUp">
+    &copy; 2025 Academic Result Management System
+</footer>
+
+<!-- Local JS -->
+<script src="{% static 'core/assets/js/your-script.js' %}"></script>
+{% block extra_js %}{% endblock %}
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
