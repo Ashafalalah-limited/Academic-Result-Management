@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}Submit a Complain{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="dashboard-card animate__animated animate__fadeInUp col-md-7 mx-auto">
+        <h2 class="mb-4 text-center" style="color:#6366f1;">
+            <i class="bi bi-exclamation-diamond"></i> Submit a Complain
+        </h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="complain_type" class="form-label">Complain Type</label>
+                {{ form.complain_type }}
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Describe Your Complain</label>
+                {{ form.message }}
+            </div>
+            <button type="submit" class="btn btn-soft w-100">
+                <i class="bi bi-send"></i> Submit
+            </button>
+        </form>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}
